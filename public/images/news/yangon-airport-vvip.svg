@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" width="800" height="480">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#181510" />
+      <stop offset="100%" stop-color="#3D3219" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EFE08A" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#B08418" />
+    </linearGradient>
+    <mask id="palm">
+      <rect width="400" height="400" fill="white" />
+      <path d="M 180 392 L 180 218 Q 138 258 96 303 Q 115 236 162 204 Q 108 203 52 204 Q 105 166 167 181 Q 130 144 91 102 Q 156 118 194 175 Q 232 118 297 102 Q 258 144 221 181 Q 283 166 336 204 Q 280 203 226 204 Q 273 236 292 303 Q 250 258 208 218 L 208 392 Z" fill="black" />
+    </mask>
+  </defs>
+  <rect width="800" height="480" fill="url(#bg)" />
+  <circle cx="680" cy="110" r="210" fill="url(#gold)" opacity="0.1" />
+  <circle cx="120" cy="420" r="180" fill="url(#gold)" opacity="0.08" />
+  <g transform="translate(545, 115) scale(0.52)" opacity="0.24">
+    <path d="M 12 388 L 12 200 A 188 188 0 1 1 200 388 Z" fill="url(#gold)" mask="url(#palm)" />
+  </g>
+  <rect x="48" y="42" width="704" height="396" rx="22" fill="none" stroke="url(#gold)" stroke-width="1.5" stroke-opacity="0.4" />
+  <g transform="translate(80, 78)">
+    <rect x="0" y="0" width="260" height="34" rx="17" fill="rgba(212, 175, 55, 0.18)" stroke="rgba(229, 193, 88, 0.5)" />
+    <text x="18" y="22" fill="#E5C158" font-family="Plus Jakarta Sans, sans-serif" font-size="12.5" font-weight="800" letter-spacing="1.2">YANGON INTERNATIONAL AIRPORT</text>
+  </g>
+  <text x="80" y="185" font-size="54">✈️ 👑</text>
+  <text x="80" y="258" fill="#FFFFFF" font-family="Plus Jakarta Sans, Noto Sans Myanmar, sans-serif" font-size="33" font-weight="800">Airport Pass &amp; VVIP Fast-Track</text>
+  <text x="80" y="306" fill="#EFE08A" font-family="Noto Sans Myanmar, Plus Jakarta Sans, sans-serif" font-size="21" font-weight="600">ရန်ကုန်လေဆိပ် အထူးကြိုဆိုပို့ဆောင်ရေး ဝန်ဆောင်မှု</text>
+  <line x1="80" y1="348" x2="360" y2="348" stroke="url(#gold)" stroke-width="2" stroke-opacity="0.55" />
+  <text x="80" y="384" fill="rgba(255,255,255,0.75)" font-family="Plus Jakarta Sans, sans-serif" font-size="14" font-weight="700" letter-spacing="1.5">AK TOUR • ALKHARIF TOURISM DUBAI</text>
+</svg>

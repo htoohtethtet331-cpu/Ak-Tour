@@ -1,0 +1,1962 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AK Tour (Alkharif Tourism) — ဗီဇာ၊ လေယာဉ်လက်မှတ် နှင့် ခရီးသွားဝန်ဆောင်မှု</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --gold-primary: #D4AF37;
+      --gold-bright: #E5C158;
+      --gold-deep: #9E780F;
+      --gold-soft: #FDF8E7;
+      --gold-border: rgba(212, 175, 55, 0.38);
+      --white: #FFFFFF;
+      --text-dark: #1E1B12;
+      --text-muted: #5C5440;
+      --shadow-gold: 0 16px 40px rgba(181, 142, 36, 0.14);
+      --radius-lg: 24px;
+      --radius-md: 16px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Myanmar', sans-serif;
+      background-color: var(--white);
+      color: var(--text-dark);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* အပေါ်ဆုံး မီနူးဘား */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 68px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.97);
+      border-bottom: 1.5px solid var(--gold-border);
+      box-shadow: 0 4px 18px rgba(212, 175, 55, 0.1);
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-container {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-dark);
+      min-width: 0;
+    }
+
+    /* ဖုန်းတွင် ကင်းဗတ်စ်အမှတ်တံဆိပ် ဝင်ရောက်နေရာယူမည့် အကွက် */
+    .brand-logo-slot {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-logo-svg {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 3px 6px rgba(181, 142, 36, 0.25));
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold-deep);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-deep);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 10px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.3);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+    }
+
+    /* အမှတ်တံဆိပ်နှင့် လေယာဉ်ပျံ ပြသသည့် ကင်းဗတ်စ် */
+    .canvas-stage {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    #particle-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    main {
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ပင်မစာမျက်နှာအပိုင်း */
+    .hero-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: 96px;
+      padding-bottom: 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: 40px;
+      align-items: center;
+      width: 100%;
+    }
+
+    .hero-content {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--gold-border);
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-gold);
+    }
+
+    .badge-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-deep);
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      line-height: 1.48;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .hero-title span {
+      color: var(--gold-deep);
+    }
+
+    .hero-greeting {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.8;
+    }
+
+    .visa-pills {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .visa-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      border: 1.5px solid var(--gold-border);
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.08);
+    }
+
+    .visa-pill .flag {
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+
+    .visa-pill small {
+      display: block;
+      font-weight: 600;
+      font-size: 0.78rem;
+      color: var(--gold-deep);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+      color: var(--text-dark);
+      font-weight: 700;
+      padding: 14px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(212, 175, 55, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--white);
+      color: var(--text-dark);
+      border: 1.5px solid var(--gold-primary);
+      font-weight: 700;
+      padding: 14px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: background 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-soft);
+    }
+
+    .hero-visual-spacer {
+      min-height: 420px;
+    }
+
+    /* ဗီဇာအချက်အလက် အပိုင်း (လေယာဉ်ပုံ ပြောင်းလဲသည့်နေရာ) */
+    .about-section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 90px 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 38px;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 3vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.45;
+      margin-bottom: 14px;
+      color: var(--text-dark);
+    }
+
+    .section-title span {
+      color: var(--gold-deep);
+    }
+
+    .req-box {
+      margin-top: 22px;
+      background: var(--gold-soft);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: var(--radius-md);
+      padding: 22px;
+    }
+
+    .req-box h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text-dark);
+    }
+
+    .req-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .req-list li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--white);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      border: 1px solid var(--gold-border);
+    }
+
+    .req-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+      color: var(--text-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .notice-banner {
+      margin-top: 20px;
+      padding: 16px 18px;
+      background: var(--white);
+      border-left: 4px solid var(--gold-primary);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+    }
+
+    /* ချောမွေ့သော ဘေးတိုက်ရွေ့လျားသည့် ဝန်ဆောင်မှုကဏ္ဍများ */
+    .services-pin-section {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: linear-gradient(180deg, #FFFFFF 0%, #FDF8E7 100%);
+      border-top: 1.5px solid var(--gold-border);
+      border-bottom: 1.5px solid var(--gold-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      z-index: 30;
+    }
+
+    .services-header {
+      text-align: center;
+      margin-bottom: 18px;
+      padding: 0 20px;
+    }
+
+    .progress-bar-wrap {
+      max-width: 640px;
+      width: 88%;
+      height: 6px;
+      background: rgba(212, 175, 55, 0.22);
+      border-radius: 999px;
+      margin: 12px auto 0;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 16.66%;
+      background: linear-gradient(90deg, var(--gold-bright), var(--gold-deep));
+      border-radius: 999px;
+      will-change: width;
+    }
+
+    .services-viewport {
+      width: 100%;
+      overflow: hidden;
+      padding: 16px 0;
+    }
+
+    .services-track {
+      display: flex;
+      align-items: stretch;
+      gap: 32px;
+      padding: 0 calc(50vw - 450px);
+      width: max-content;
+      will-change: transform;
+    }
+
+    .service-card {
+      width: 900px;
+      max-width: 88vw;
+      background: var(--white);
+      border: 2px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 18px 45px rgba(181, 142, 36, 0.14);
+      padding: 38px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .service-card-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .service-num-tag {
+      display: inline-block;
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+      border: 1px solid var(--gold-border);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .mobile-service-icon {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      box-shadow: 0 6px 14px rgba(212, 175, 55, 0.25);
+    }
+
+    .service-card h3 {
+      font-size: clamp(1.35rem, 2.2vw, 1.95rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+      line-height: 1.4;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 18px;
+      line-height: 1.75;
+    }
+
+    .service-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .highlight-chip {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--text-dark);
+      font-weight: 600;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .service-visual-card {
+      background: linear-gradient(145deg, var(--gold-soft), #FFFDF7);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 20px;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 26px;
+      text-align: center;
+    }
+
+    .service-icon-circle {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 24px rgba(212, 175, 55, 0.28);
+    }
+
+    .service-visual-card h4 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .service-visual-card span {
+      font-size: 0.86rem;
+      color: var(--gold-deep);
+      font-weight: 700;
+    }
+
+    .services-dots {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .service-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .service-dot.active {
+      width: 34px;
+      background: var(--gold-primary);
+    }
+
+    /* ရုံးခွဲလိပ်စာများ အပိုင်း */
+    .offices-section {
+      padding: 90px 0;
+      background: var(--white);
+      position: relative;
+      z-index: 30;
+    }
+
+    .section-header-center {
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto 48px;
+    }
+
+    .offices-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 26px;
+    }
+
+    .office-card {
+      background: var(--white);
+      border: 1.5px solid var(--gold-border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-gold);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .office-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--gold-border);
+    }
+
+    .office-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .office-flag {
+      font-size: 1.9rem;
+    }
+
+    .office-title h3 {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    .office-badge {
+      background: var(--gold-soft);
+      color: var(--gold-deep);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--gold-border);
+      white-space: nowrap;
+    }
+
+    .office-details {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .office-details li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: var(--text-dark);
+    }
+
+    .office-details strong {
+      color: var(--gold-deep);
+      min-width: 130px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .office-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .office-btn {
+      flex: 1;
+      text-align: center;
+      padding: 11px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      text-decoration: none;
+    }
+
+    .office-btn-call {
+      background: linear-gradient(135deg, var(--gold-bright), var(--gold-primary));
+      color: var(--text-dark);
+    }
+
+    .office-btn-msg {
+      background: var(--gold-soft);
+      color: var(--text-dark);
+      border: 1px solid var(--gold-border);
+    }
+
+    /* အောက်ခြေ Footer */
+    .footer {
+      background: var(--gold-soft);
+      border-top: 1.5px solid var(--gold-border);
+      padding: 60px 0 32px;
+      position: relative;
+      z-index: 30;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 36px;
+      margin-bottom: 36px;
+    }
+
+    .footer h4 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--text-dark);
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: var(--white);
+      border: 1px solid var(--gold-border);
+      color: var(--text-dark);
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 22px;
+      border-top: 1px solid var(--gold-border);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* =====================================================
+       ဖုန်းနှင့် တက်ဘလက်အတွက် ပြင်ဆင်ချက်
+       ===================================================== */
+    @media (max-width: 992px) {
+      .navbar {
+        height: 66px;
+      }
+
+      .nav-container {
+        padding: 0 14px;
+      }
+
+      /* ဖုန်းတွင် ဘယ်ဘက်အပေါ်ထောင့် အမှတ်တံဆိပ်ကင်းဗတ်စ်ကို 50x50px ထားရှိသည် */
+      .brand-logo-slot {
+        width: 50px;
+        height: 50px;
+      }
+
+      .brand-logo-svg {
+        display: none;
+      }
+
+      .canvas-stage {
+        position: fixed;
+        width: 50px;
+        height: 50px;
+        z-index: 105;
+        pointer-events: none;
+      }
+
+      .brand-name {
+        font-size: 1.05rem;
+      }
+
+      .brand-sub {
+        font-size: 0.64rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .nav-cta {
+        padding: 8px 14px;
+        font-size: 0.78rem;
+      }
+
+      .hero-section {
+        min-height: auto;
+        padding-top: 84px;
+        padding-bottom: 32px;
+      }
+
+      .about-section {
+        min-height: auto;
+        padding-top: 16px;
+        padding-bottom: 48px;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .offices-grid,
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .hero-visual-spacer {
+        display: none;
+      }
+
+      .section-container {
+        padding: 0 14px;
+      }
+
+      .hero-content,
+      .glass-card,
+      .office-card {
+        padding: 22px 18px;
+        border-radius: 20px;
+      }
+
+      .visa-pills {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .hero-actions {
+        flex-direction: column;
+      }
+
+      .btn-primary,
+      .btn-outline {
+        width: 100%;
+      }
+
+      .services-track {
+        padding: 0 6vw;
+        gap: 18px;
+      }
+
+      .service-card {
+        width: 88vw;
+        grid-template-columns: 1fr;
+        padding: 24px 20px;
+      }
+
+      .mobile-service-icon {
+        display: inline-flex;
+      }
+
+      .service-visual-card {
+        display: none;
+      }
+
+      .office-details li {
+        flex-direction: column;
+        gap: 2px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- အပေါ်ဆုံး မီနူးဘား -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="brand">
+        <!-- ကွန်ပျူတာတွင် SVG အမှတ်တံဆိပ်ပေါ်ပြီး ဖုန်းတွင် ရွှေရောင်အမှုန် ကင်းဗတ်စ် ဝင်ရောက်နေရာယူမည် -->
+        <div class="brand-logo-slot" id="brand-logo-slot">
+          <svg class="brand-logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="akGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F2D665" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#B08418" />
+              </linearGradient>
+              <mask id="palmCutout">
+                <rect width="200" height="200" fill="white" />
+                <path d="M 92 195 L 94 102 L 106 102 L 108 195 Z" fill="black" />
+                <path d="M 100 104 Q 72 68 48 52 Q 82 64 100 96 Z" fill="black" />
+                <path d="M 100 104 Q 128 68 152 52 Q 118 64 100 96 Z" fill="black" />
+                <path d="M 100 104 Q 56 88 28 102 Q 64 102 100 104 Z" fill="black" />
+                <path d="M 100 104 Q 144 88 172 102 Q 136 102 100 104 Z" fill="black" />
+                <path d="M 100 106 Q 68 118 50 144 Q 78 124 100 108 Z" fill="black" />
+                <path d="M 100 106 Q 132 118 150 144 Q 122 124 100 108 Z" fill="black" />
+              </mask>
+            </defs>
+            <path d="M 15 190 L 15 95 A 85 85 0 0 1 185 95 L 185 110 A 80 80 0 0 1 105 190 Z" fill="url(#akGoldGrad)" mask="url(#palmCutout)" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">AK TOUR</span>
+          <span class="brand-sub">ALKHARIF TOURISM • DUBAI</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#home">ပင်မစာမျက်နှာ</a></li>
+        <li><a href="#visa-info">ဗီဇာလျှောက်ထားရန်</a></li>
+        <li><a href="#services-pin">ဝန်ဆောင်မှုများ</a></li>
+        <li><a href="#offices">ရုံးခွဲလိပ်စာများ</a></li>
+      </ul>
+
+      <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="nav-cta">
+        Messenger မှ စုံစမ်းရန်
+      </a>
+    </div>
+  </header>
+
+  <!-- အမှတ်တံဆိပ်မှ လေယာဉ်ပျံသို့ ပြောင်းလဲသည့် ရွှေရောင်အမှုန် ကင်းဗတ်စ် -->
+  <div class="canvas-stage" id="canvas-stage">
+    <canvas id="particle-canvas"></canvas>
+  </div>
+
+  <main>
+    <!-- ပထမဆုံး စာမျက်နှာ -->
+    <section class="hero-section" id="home">
+      <div class="section-container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <div class="badge-gold">🛎️ Alkharif Tourism (AK Tour) — တရားဝင် ဗီဇာ နှင့် ခရီးသွားဝန်ဆောင်မှု</div>
+            <h1 class="hero-title">
+              မင်္ဂလာပါရှင် — <span>AK Tour</span> မှ သင့်ခရီးစဉ်တိုင်းအတွက် အကောင်းဆုံး ဝန်ဆောင်မှုပေးနေပါပြီ
+            </h1>
+            <p class="hero-greeting">
+              လျှောက်ထားလိုသော မိတ်ဆွေများအတွက် <strong>Alkharif Tourism</strong> တွင် အောက်ဖော်ပြပါ နိုင်ငံတကာ ဗီဇာများနှင့် လေယာဉ်လက်မှတ်များကို လျှောက်ထားနိုင်ပါကြောင်း သတင်းကောင်းလေး ပေးအပ်ပါတယ်ရှင့် 🛎️
+            </p>
+
+            <div class="visa-pills">
+              <div class="visa-pill">
+                <span class="flag">🇦🇪</span>
+                <div>
+                  Dubai Visa
+                  <small>30 Days, 60 Days</small>
+                </div>
+              </div>
+              <div class="visa-pill">
+                <span class="flag">🇴🇲</span>
+                <div>
+                  Oman Visa
+                  <small>10 Days, 30 Days</small>
+                </div>
+              </div>
+              <div class="visa-pill">
+                <span class="flag">🇹🇭</span>
+                <div>
+                  Thailand Tourist Visa
+                  <small>60 Days</small>
+                </div>
+              </div>
+              <div class="visa-pill">
+                <span class="flag">🇲🇾</span>
+                <div>
+                  Malaysia & Egypt Visa
+                  <small>မြန်ဆန်စိတ်ချရသော ဝန်ဆောင်မှု</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                AK Tour Messenger သို့ ဆက်သွယ်ရန်
+              </a>
+              <a href="#offices" class="btn-outline">
+                ရုံးခွဲလိပ်စာများ ကြည့်ရှုရန်
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-visual-spacer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ဒုတိယအပိုင်း (အမှတ်တံဆိပ်မှ လေယာဉ်ပျံပုံသို့ ပြောင်းလဲသွားမည်) -->
+    <section class="about-section" id="visa-info">
+      <div class="section-container">
+        <div class="about-grid">
+          <div class="glass-card">
+            <div class="badge-gold">📌 အလွယ်ကူဆုံး ဗီဇာလျှောက်ထားမှု</div>
+            <h2 class="section-title">
+              Dubai Visa နှင့် <span>Air Ticket</span> အသေးစိတ် ဝန်ဆောင်မှု
+            </h2>
+            <p style="color: var(--text-muted);">
+              ဒူဘိုင်းအခြေစိုက် <strong>AK Tour (Alkharif Tourism)</strong> သည် နိုင်ငံကူးလက်မှတ် သက်တမ်းတိုးခြင်း၊ ဗီဇာလျှောက်ထားခြင်း၊ လေယာဉ်လက်မှတ် ဝယ်ယူခြင်းနှင့် ပြည်တွင်းပြည်ပ ခရီးသွားဝန်ဆောင်မှုများကို မြန်ဆန်တိကျစွာ ဆောင်ရွက်ပေးနေသော လုပ်ငန်းဖြစ်ပါသည်။
+            </p>
+
+            <div class="req-box">
+              <h3>📌 Dubai Visa လျှောက်ရန်အတွက် လိုအပ်ချက်များ</h3>
+              <ul class="req-list">
+                <li>
+                  <span class="req-num">1</span>
+                  <span>Passport (သက်တမ်း အနည်းဆုံး ၆ လကျန်ရှိသော ပတ်စ်ပို့)</span>
+                </li>
+                <li>
+                  <span class="req-num">2</span>
+                  <span>နောက်ခံအဖြူ ဓါတ်ပုံအကြည် လိုအပ်ပါတယ်ရှင်</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="notice-banner">
+              💬 <strong>Visa နဲ့ Air Ticket</strong> အတွက် အသေးစိတ်မေးမြန်းလိုပါက <strong>AK Tour Page ရဲ့ Messenger</strong> မှလည်း စုံစမ်းနိုင်သလို သက်ဆိုင်ရာ ရုံးခွဲများတွင်လည်း စုံစမ်းနိုင်ပါတယ်။
+            </div>
+          </div>
+
+          <div class="hero-visual-spacer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- တတိယအပိုင်း - ချောမွေ့စွာ ဘေးတိုက်ရွေ့လျားသည့် လုပ်ငန်းခွဲ ဝန်ဆောင်မှု (၆) ခု -->
+    <section class="services-pin-section" id="services-pin">
+      <div class="services-header">
+        <div class="badge-gold">✨ အောက်သို့ ဆွဲချပြီး ဝန်ဆောင်မှုတစ်ခုချင်းစီကို ကြည့်ရှုနိုင်ပါသည်</div>
+        <h2 class="section-title">AK Tour ၏ <span>အဓိက ဝန်ဆောင်မှု ကဏ္ဍများ</span></h2>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="service-progress"></div>
+        </div>
+      </div>
+
+      <div class="services-viewport">
+        <div class="services-track" id="services-track">
+          <!-- ကတ်ပြား ၁ -->
+          <div class="service-card">
+            <div>
+              <div class="service-card-top-row">
+                <span class="service-num-tag">ဝန်ဆောင်မှု ၀၁ / ၀၆</span>
+                <span class="mobile-service-icon">✈️</span>
+              </div>
+              <h3>နိုင်ငံတကာ Visa နှင့် Air Ticket ဝန်ဆောင်မှု</h3>
+              <p>
+                🇦🇪 Dubai Visa (30 Days, 60 Days)၊ 🇴🇲 Oman Visa (10 Days, 30 Days)၊ 🇹🇭 Thailand Tourist Visa (60 Days)၊ 🇲🇾 Malaysia Visa နှင့် 🇪🇬 Egypt Visa များအပြင် လေယာဉ်လက်မှတ်များကို ဈေးနှုန်းမှန်ကန်စွာဖြင့် အမြန်ဆုံး ဆောင်ရွက်ပေးပါသည်။
+              </p>
+              <div class="service-highlights">
+                <span class="highlight-chip">🇦🇪 Dubai (30 / 60 Days)</span>
+                <span class="highlight-chip">🇴🇲 Oman (10 / 30 Days)</span>
+                <span class="highlight-chip">🇹🇭 Thailand (60 Days)</span>
+                <span class="highlight-chip">🇲🇾 Malaysia & 🇪🇬 Egypt</span>
+              </div>
+              <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="btn-primary">ယခုပင် လျှောက်ထားရန်</a>
+            </div>
+            <div class="service-visual-card">
+              <div class="service-icon-circle">✈️</div>
+              <h4>Visa & Air Ticket</h4>
+              <span>မြန်ဆန်တိကျသော ဝန်ဆောင်မှု</span>
+            </div>
+          </div>
+
+          <!-- ကတ်ပြား ၂ -->
+          <div class="service-card">
+            <div>
+              <div class="service-card-top-row">
+                <span class="service-num-tag">ဝန်ဆောင်မှု ၀၂ / ၀၆</span>
+                <span class="mobile-service-icon">🪪</span>
+              </div>
+              <h3>Resident Service in Dubai (Freelance Visa)</h3>
+              <p>
+                ဒူဘိုင်းနိုင်ငံတွင် တရားဝင် နေထိုင်အလုပ်လုပ်ကိုင်လိုသူများအတွက် Resident Service (Freelance Visa) ကို <strong>၁၀ ရက်အတွင်း အတည်ပြုချက်ရရှိရန် အာမခံချက် (Warranty to get approve in 10 days)</strong> ဖြင့် စိတ်ချယုံကြည်စွာ ဆောင်ရွက်ပေးနေပါသည်။
+              </p>
+              <div class="service-highlights">
+                <span class="highlight-chip">✅ ၁၀ ရက်အတွင်း အာမခံချက်</span>
+                <span class="highlight-chip">🇦🇪 Dubai Freelance Visa</span>
+                <span class="highlight-chip">📋 စာရွက်စာတမ်း အပြည့်အစုံ</span>
+              </div>
+              <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="btn-primary">Freelance Visa စုံစမ်းရန်</a>
+            </div>
+            <div class="service-visual-card">
+              <div class="service-icon-circle">🪪</div>
+              <h4>Dubai Freelance Visa</h4>
+              <span>၁၀ ရက်အတွင်း ရရှိရန် အာမခံသည်</span>
+            </div>
+          </div>
+
+          <!-- ကတ်ပြား ၃ -->
+          <div class="service-card">
+            <div>
+              <div class="service-card-top-row">
+                <span class="service-num-tag">ဝန်ဆောင်မှု ၀၃ / ၀၆</span>
+                <span class="mobile-service-icon">🛂</span>
+              </div>
+              <h3>Passport Renewal (ပတ်စ်ပို့ သက်တမ်းတိုးခြင်း)</h3>
+              <p>
+                ပြည်ပရောက် မြန်မာနိုင်ငံသားများနှင့် ခရီးသွားမိတ်ဆွေများအတွက် နိုင်ငံကူးလက်မှတ် (Passport) သက်တမ်းတိုးခြင်း လုပ်ငန်းစဉ်များကို အချိန်ကုန်သက်သာပြီး အဆင်ပြေချောမွေ့စေရန် အပြည့်အဝ တာဝန်ယူ ဆောင်ရွက်ပေးပါသည်။
+              </p>
+              <div class="service-highlights">
+                <span class="highlight-chip">📘 Passport သက်တမ်းတိုးခြင်း</span>
+                <span class="highlight-chip">⚡ မြန်ဆန်တိကျသော ဝန်ဆောင်မှု</span>
+                <span class="highlight-chip">🤝 ယုံကြည်စိတ်ချရသော အကျိုးဆောင်မှု</span>
+              </div>
+              <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="btn-primary">ပတ်စ်ပို့ သက်တမ်းတိုးရန်</a>
+            </div>
+            <div class="service-visual-card">
+              <div class="service-icon-circle">🛂</div>
+              <h4>Passport Renewal</h4>
+              <span>လွယ်ကူမြန်ဆန်သော ဝန်ဆောင်မှု</span>
+            </div>
+          </div>
+
+          <!-- ကတ်ပြား ၄ -->
+          <div class="service-card">
+            <div>
+              <div class="service-card-top-row">
+                <span class="service-num-tag">ဝန်ဆောင်မှု ၀၄ / ၀၆</span>
+                <span class="mobile-service-icon">👑</span>
+              </div>
+              <h3>Yangon Airport Pass & VVIP Service</h3>
+              <p>
+                ရန်ကုန်အပြည်ပြည်ဆိုင်ရာလေဆိပ် (Yangon International Airport) တွင် ခရီးစဉ် အဝင်/အထွက် အဆင်ပြေချောမွေ့စေရန် Airport Pass Service နှင့် VVIP အထူးကြိုဆိုပို့ဆောင်ရေး ဝန်ဆောင်မှုများကို စီစဉ်ပေးနေပါသည်။
+              </p>
+              <div class="service-highlights">
+                <span class="highlight-chip">👑 Yangon Airport VVIP Service</span>
+                <span class="highlight-chip">🎫 Airport Pass Service</span>
+                <span class="highlight-chip">✨ စိတ်အေးချမ်းသာသော လေဆိပ်ဝန်ဆောင်မှု</span>
+              </div>
+              <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="btn-primary">VVIP ဝန်ဆောင်မှု ရယူရန်</a>
+            </div>
+            <div class="service-visual-card">
+              <div class="service-icon-circle">👑</div>
+              <h4>Airport Pass & VVIP</h4>
+              <span>ရန်ကုန်အပြည်ပြည်ဆိုင်ရာလေဆိပ်</span>
+            </div>
+          </div>
+
+          <!-- ကတ်ပြား ၅ -->
+          <div class="service-card">
+            <div>
+              <div class="service-card-top-row">
+                <span class="service-num-tag">ဝန်ဆောင်မှု ၀၅ / ၀၆</span>
+                <span class="mobile-service-icon">🌉</span>
+              </div>
+              <h3>MWD Border Service (Go Thailand Through MWD Border)</h3>
+              <p>
+                မြဝတီနယ်စပ်ဂိတ် (MWD Border) မှတစ်ဆင့် ထိုင်းနိုင်ငံသို့ သွားရောက်လိုသော မိတ်ဆွေများအတွက် နယ်စပ်ဖြတ်သန်းမှုနှင့် ခရီးစဉ်တစ်လျှောက် လုံခြုံစိတ်ချရသော ဝန်ဆောင်မှုကို ဆောင်ရွက်ပေးပါသည်။
+              </p>
+              <div class="service-highlights">
+                <span class="highlight-chip">🛣️ MWD Border Service</span>
+                <span class="highlight-chip">🇹🇭 မြဝတီနယ်စပ်မှ ထိုင်းသို့ သွားရောက်ခြင်း</span>
+                <span class="highlight-chip">🛡️ လုံခြုံစိတ်ချရသော လမ်းညွှန်မှု</span>
+              </div>
+              <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="btn-primary">MWD Border စုံစမ်းရန်</a>
+            </div>
+            <div class="service-visual-card">
+              <div class="service-icon-circle">🌉</div>
+              <h4>MWD Border Service</h4>
+              <span>ထိုင်းနိုင်ငံ နယ်စပ်ဖြတ်သန်းမှု</span>
+            </div>
+          </div>
+
+          <!-- ကတ်ပြား ၆ -->
+          <div class="service-card">
+            <div>
+              <div class="service-card-top-row">
+                <span class="service-num-tag">ဝန်ဆောင်မှု ၀၆ / ၀၆</span>
+                <span class="mobile-service-icon">🏜️</span>
+              </div>
+              <h3>Tour Package for Dubai & Egypt</h3>
+              <p>
+                ဒူဘိုင်းမြို့၏ ခမ်းနားလှပသော အထင်ကရနေရာများနှင့် အီဂျစ်နိုင်ငံ၏ သမိုင်းဝင် ပိရမစ်ခရီးစဉ်များသို့ အဆင့်မြင့်ဟိုတယ်၊ ကြိုပို့ယာဉ်နှင့် ဧည့်လမ်းညွှန် အပြည့်အစုံပါဝင်သော Tour Package များဖြင့် လည်ပတ်နိုင်ပါပြီ။
+              </p>
+              <div class="service-highlights">
+                <span class="highlight-chip">🏙️ ဒူဘိုင်း အထူးခရီးစဉ်</span>
+                <span class="highlight-chip">🐪 အီဂျစ် ပိရမစ် ခရီးစဉ်</span>
+                <span class="highlight-chip">🏨 ဟိုတယ်၊ ဗီဇာ နှင့် ကြိုပို့ အပြီးအစီး</span>
+              </div>
+              <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="btn-primary">Tour Package စုံစမ်းရန်</a>
+            </div>
+            <div class="service-visual-card">
+              <div class="service-icon-circle">🏜️</div>
+              <h4>Dubai & Egypt Tours</h4>
+              <span>အဆင့်မြင့် ခရီးသွား ပက်ကေ့ချ်များ</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="services-dots" id="services-dots">
+        <span class="service-dot active"></span>
+        <span class="service-dot"></span>
+        <span class="service-dot"></span>
+        <span class="service-dot"></span>
+        <span class="service-dot"></span>
+        <span class="service-dot"></span>
+      </div>
+    </section>
+
+    <!-- စတုတ္ထအပိုင်း - ရုံးခွဲ (၄) ခု၏ လိပ်စာနှင့် ဖုန်းနံပါတ်များ -->
+    <section class="offices-section" id="offices">
+      <div class="section-container">
+        <div class="section-header-center">
+          <div class="badge-gold">📍 သက်ဆိုင်ရာ ရုံးခွဲများတွင် တိုက်ရိုက်စုံစမ်းနိုင်ပါသည်</div>
+          <h2 class="section-title">AK Tour ၏ <span>ပြည်တွင်း / ပြည်ပ ရုံးခွဲလိပ်စာများ</span></h2>
+          <p style="color: var(--text-muted);">
+            Visa နဲ့ Air Ticket အတွက် အသေးစိတ်မေးမြန်းလိုပါက AK Tour Page ရဲ့ Messenger မှလည်း စုံစမ်းနိုင်သလို အောက်ပါ သက်ဆိုင်ရာ ရုံးခွဲများတွင်လည်း စုံစမ်းနိုင်ပါတယ်။
+          </p>
+        </div>
+
+        <div class="offices-grid">
+          <!-- 1. Dubai Office -->
+          <div class="office-card">
+            <div>
+              <div class="office-top">
+                <div class="office-title">
+                  <span class="office-flag">🇦🇪</span>
+                  <h3>Dubai Office</h3>
+                </div>
+                <span class="office-badge">ဒူဘိုင်းရုံးချုပ်</span>
+              </div>
+              <ul class="office-details">
+                <li>
+                  <strong>လိပ်စာ -</strong>
+                  <span>1603, Fahidi Heights, Al Hamriya, Dubai</span>
+                </li>
+                <li>
+                  <strong>ဆက်သွယ်ရန်ပုဂ္ဂိုလ် -</strong>
+                  <span>Mr Tony</span>
+                </li>
+                <li>
+                  <strong>မိုဘိုင်းဖုန်း -</strong>
+                  <span>+971 522538986</span>
+                </li>
+                <li>
+                  <strong>ရုံးဖုန်း -</strong>
+                  <span>+971 4282 3301</span>
+                </li>
+                <li>
+                  <strong>အီးမေးလ် -</strong>
+                  <span>info@maruthifinance.com</span>
+                </li>
+              </ul>
+            </div>
+            <div class="office-actions">
+              <a href="tel:+971522538986" class="office-btn office-btn-call">📞 ဖုန်းခေါ်ဆိုရန် (Mr Tony)</a>
+              <a href="mailto:info@maruthifinance.com" class="office-btn office-btn-msg">✉️ အီးမေးလ်ပို့ရန်</a>
+            </div>
+          </div>
+
+          <!-- 2. Yangon Office -->
+          <div class="office-card">
+            <div>
+              <div class="office-top">
+                <div class="office-title">
+                  <span class="office-flag">🇲🇲</span>
+                  <h3>Yangon Office (Myanmar)</h3>
+                </div>
+                <span class="office-badge">ရန်ကုန်ရုံးခွဲ</span>
+              </div>
+              <ul class="office-details">
+                <li>
+                  <strong>လိပ်စာ -</strong>
+                  <span>168 Corner of Shwegondaing Rd and Old Yay Tar Shay Street, Bahan Township, Yangon, Myanmar, 11201</span>
+                </li>
+                <li>
+                  <strong>ဆက်သွယ်ရန်ပုဂ္ဂိုလ် -</strong>
+                  <span>Ms Sanda</span>
+                </li>
+                <li>
+                  <strong>မိုဘိုင်းဖုန်း -</strong>
+                  <span>+959 250 793 874</span>
+                </li>
+              </ul>
+            </div>
+            <div class="office-actions">
+              <a href="tel:+959250793874" class="office-btn office-btn-call">📞 ဖုန်းခေါ်ဆိုရန် (Ms Sanda)</a>
+              <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="office-btn office-btn-msg">💬 Messenger</a>
+            </div>
+          </div>
+
+          <!-- 3. Naypyitaw Office -->
+          <div class="office-card">
+            <div>
+              <div class="office-top">
+                <div class="office-title">
+                  <span class="office-flag">🇲🇲</span>
+                  <h3>Naypyitaw Office (Myanmar)</h3>
+                </div>
+                <span class="office-badge">နေပြည်တော်ရုံးခွဲ</span>
+              </div>
+              <ul class="office-details">
+                <li>
+                  <strong>လိပ်စာ -</strong>
+                  <span>No. 75/Sa, Yar Kyouk Township, Pyinmanar Town, Myanmar, 15012</span>
+                </li>
+                <li>
+                  <strong>ဆက်သွယ်ရန်ပုဂ္ဂိုလ် -</strong>
+                  <span>Ms Thae Su</span>
+                </li>
+                <li>
+                  <strong>မိုဘိုင်းဖုန်း -</strong>
+                  <span>+959 78064 5668</span>
+                </li>
+              </ul>
+            </div>
+            <div class="office-actions">
+              <a href="tel:+959780645668" class="office-btn office-btn-call">📞 ဖုန်းခေါ်ဆိုရန် (Ms Thae Su)</a>
+              <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="office-btn office-btn-msg">💬 Messenger</a>
+            </div>
+          </div>
+
+          <!-- 4. Oman Office -->
+          <div class="office-card">
+            <div>
+              <div class="office-top">
+                <div class="office-title">
+                  <span class="office-flag">🇴🇲</span>
+                  <h3>Oman Office</h3>
+                </div>
+                <span class="office-badge">အိုမန်ရုံးခွဲ</span>
+              </div>
+              <ul class="office-details">
+                <li>
+                  <strong>လိပ်စာ -</strong>
+                  <span>Al HIKMA MANPOWER, NO. 2 SAARA STREET, NEAR AL DEFAN HOTEL APARTMENT, Al BURAIMI, SULTANATE OF OMAN, 78142922</span>
+                </li>
+                <li>
+                  <strong>ဆက်သွယ်ရန်ပုဂ္ဂိုလ် -</strong>
+                  <span>Ms Lily</span>
+                </li>
+                <li>
+                  <strong>မိုဘိုင်းဖုန်း -</strong>
+                  <span>+968 7814 2922</span>
+                </li>
+              </ul>
+            </div>
+            <div class="office-actions">
+              <a href="tel:+96878142922" class="office-btn office-btn-call">📞 ဖုန်းခေါ်ဆိုရန် (Ms Lily)</a>
+              <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="office-btn office-btn-msg">💬 Messenger</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- အောက်ခြေ Footer -->
+  <footer class="footer">
+    <div class="section-container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand" style="margin-bottom: 14px;">
+            <div class="brand-text">
+              <span class="brand-name">AK TOUR (Alkharif Tourism)</span>
+              <span class="brand-sub">ဗီဇာ • လေယာဉ်လက်မှတ် • ခရီးသွားဝန်ဆောင်မှု</span>
+            </div>
+          </a>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">
+            ဒူဘိုင်း၊ အိုမန်၊ ထိုင်း၊ မလေးရှား နှင့် အီဂျစ် ဗီဇာဝန်ဆောင်မှုများ၊ လေယာဉ်လက်မှတ်၊ ပတ်စ်ပို့သက်တမ်းတိုးခြင်းနှင့် ခရီးသွားဝန်ဆောင်မှုများကို ယုံကြည်စိတ်ချစွာ ဆက်သွယ်နိုင်ပါသည်။
+          </p>
+          <div class="social-row">
+            <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="social-pill">Facebook စာမျက်နှာ</a>
+            <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="social-pill">YouTube</a>
+            <a href="https://www.facebook.com/alkhariftour" target="_blank" rel="noopener noreferrer" class="social-pill">TikTok</a>
+          </div>
+        </div>
+
+        <div>
+          <h4>ရရှိနိုင်သော ဗီဇာများ</h4>
+          <ul class="footer-links">
+            <li><a href="#visa-info">🇦🇪 Dubai Visa (30 Days, 60 Days)</a></li>
+            <li><a href="#visa-info">🇴🇲 Oman Visa (10 Days, 30 Days)</a></li>
+            <li><a href="#visa-info">🇹🇭 Thailand Tourist Visa (60 Days)</a></li>
+            <li><a href="#visa-info">🇲🇾 Malaysia Visa & 🇪🇬 Egypt Visa</a></li>
+            <li><a href="#services-pin">🪪 Dubai Resident (Freelance Visa)</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>ရုံးခွဲဖုန်းနံပါတ်များ</h4>
+          <ul class="footer-links">
+            <li><a href="tel:+971522538986">🇦🇪 ဒူဘိုင်းရုံး - +971 522538986 (Mr Tony)</a></li>
+            <li><a href="tel:+959250793874">🇲🇲 ရန်ကုန်ရုံး - +959 250 793 874 (Ms Sanda)</a></li>
+            <li><a href="tel:+959780645668">🇲🇲 နေပြည်တော်ရုံး - +959 78064 5668 (Ms Thae Su)</a></li>
+            <li><a href="tel:+96878142922">🇴🇲 အိုမန်ရုံး - +968 7814 2922 (Ms Lily)</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        © ၂၀၂၆ AK Tour (Alkharif Tourism). မူပိုင်ခွင့်များအားလုံး သိမ်းဆည်းထားပါသည်။
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const stageEl = document.getElementById('canvas-stage');
+    const slotEl = document.getElementById('brand-logo-slot');
+    const canvas = document.getElementById('particle-canvas');
+    const ctx = canvas.getContext('2d');
+
+    const PARTICLE_COUNT = 3000;
+    const GOLD_PALETTE = ['#B8860B', '#D4AF37', '#C59316', '#E5B822', '#9A6F0A'];
+    let particles = [];
+
+    const OFF_SIZE = 400;
+
+    // ၁။ ကွန်ပျူတာ (Laptop/Website) အတွက် သီးသန့် Underlay ကင်းဗတ်စ်
+    const desktopLogoUnderlayCanvas = document.createElement('canvas');
+    desktopLogoUnderlayCanvas.width = OFF_SIZE;
+    desktopLogoUnderlayCanvas.height = OFF_SIZE;
+
+    // ၂။ ဖုန်း (Phone) အတွက် သီးသန့် Underlay ကင်းဗတ်စ်
+    const mobileLogoUnderlayCanvas = document.createElement('canvas');
+    mobileLogoUnderlayCanvas.width = OFF_SIZE;
+    mobileLogoUnderlayCanvas.height = OFF_SIZE;
+
+    // ၃။ လေယာဉ်ပျံအတွက် Underlay ကင်းဗတ်စ်
+    const planeUnderlayCanvas = document.createElement('canvas');
+    planeUnderlayCanvas.width = OFF_SIZE;
+    planeUnderlayCanvas.height = OFF_SIZE;
+
+    const sceneState = {
+      morph: 0,
+      opacity: 1
+    };
+
+    let stageWidth = 0;
+    let stageHeight = 0;
+
+    function updateCanvasSize() {
+      const isMobile = window.innerWidth <= 992;
+
+      if (isMobile && slotEl) {
+        const slotRect = slotEl.getBoundingClientRect();
+        stageEl.style.top = `${slotRect.top}px`;
+        stageEl.style.left = `${slotRect.left}px`;
+        stageEl.style.width = `${slotRect.width}px`;
+        stageEl.style.height = `${slotRect.height}px`;
+      } else {
+        stageEl.style.top = '0px';
+        stageEl.style.left = '0px';
+        stageEl.style.width = '100vw';
+        stageEl.style.height = '100vh';
+      }
+
+      const rect = stageEl.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      stageWidth = rect.width;
+      stageHeight = rect.height;
+      canvas.width = stageWidth * dpr;
+      canvas.height = stageHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    // =========================================================================
+    // ကွန်ပျူတာ (LAPTOP / WEBSITE) အတွက် ယခင်ဗားရှင်း အမှတ်တံဆိပ် ဒီဇိုင်း
+    // =========================================================================
+    function drawAKLogoShapeDesktop(c, size) {
+      c.save();
+      const grad = c.createLinearGradient(40, 25, 360, 368);
+      grad.addColorStop(0, '#F0D56C');
+      grad.addColorStop(0.5, '#D4AF37');
+      grad.addColorStop(1, '#B88917');
+      c.fillStyle = grad;
+
+      c.beginPath();
+      c.moveTo(40, 368);
+      c.lineTo(40, 185);
+      c.arc(200, 185, 160, Math.PI, 0, false);
+      c.lineTo(360, 212);
+      c.arc(204, 212, 156, 0, Math.PI * 0.5, false);
+      c.lineTo(40, 368);
+      c.closePath();
+      c.fill();
+
+      c.globalCompositeOperation = 'destination-out';
+
+      // ယခင်ဗားရှင်းမှ သွယ်လျလှပသော အုန်းပင်ပင်စည်နှင့် အုန်းလက် ၆ ခု
+      c.beginPath();
+      c.moveTo(186, 372);
+      c.lineTo(191, 198);
+      c.lineTo(209, 198);
+      c.lineTo(214, 372);
+      c.closePath();
+      c.fill();
+
+      const fronds = [
+        [200, 204, 138, 128, 92, 98, 160, 124, 200, 190],
+        [200, 204, 262, 128, 308, 98, 240, 124, 200, 190],
+        [200, 204, 114, 170, 56, 202, 128, 200, 200, 208],
+        [200, 204, 286, 170, 344, 202, 272, 200, 200, 208],
+        [200, 208, 136, 232, 98, 284, 156, 246, 200, 216],
+        [200, 208, 264, 232, 302, 284, 244, 246, 200, 216]
+      ];
+
+      fronds.forEach(f => {
+        c.beginPath();
+        c.moveTo(f[0], f[1]);
+        c.quadraticCurveTo(f[2], f[3], f[4], f[5]);
+        c.quadraticCurveTo(f[6], f[7], f[8], f[9]);
+        c.closePath();
+        c.fill();
+      });
+
+      c.restore();
+    }
+
+    function sampleDesktopShapePoints(drawCallback, targetCanvas, count) {
+      const offCtx = targetCanvas.getContext('2d');
+      offCtx.clearRect(0, 0, OFF_SIZE, OFF_SIZE);
+      drawCallback(offCtx, OFF_SIZE);
+
+      const imgData = offCtx.getImageData(0, 0, OFF_SIZE, OFF_SIZE).data;
+      const edgePoints = [];
+      const fillPoints = [];
+
+      for (let y = 2; y < OFF_SIZE - 2; y += 2) {
+        for (let x = 2; x < OFF_SIZE - 2; x += 2) {
+          const idx = (y * OFF_SIZE + x) * 4 + 3;
+          if (imgData[idx] > 128) {
+            const top = imgData[((y - 2) * OFF_SIZE + x) * 4 + 3];
+            const bottom = imgData[((y + 2) * OFF_SIZE + x) * 4 + 3];
+            const left = imgData[(y * OFF_SIZE + (x - 2)) * 4 + 3];
+            const right = imgData[(y * OFF_SIZE + (x + 2)) * 4 + 3];
+
+            const nx = (x - OFF_SIZE / 2) / (OFF_SIZE / 2);
+            const ny = (y - OFF_SIZE / 2) / (OFF_SIZE / 2);
+
+            if (top <= 128 || bottom <= 128 || left <= 128 || right <= 128) {
+              edgePoints.push({ nx, ny, isEdge: true });
+            } else if (x % 3 === 0 && y % 3 === 0) {
+              fillPoints.push({ nx, ny, isEdge: false });
+            }
+          }
+        }
+      }
+
+      const combined = [...edgePoints, ...fillPoints];
+      const selected = [];
+      const totalAvailable = combined.length;
+
+      for (let i = 0; i < count; i++) {
+        const pickIndex = Math.floor((i / count) * totalAvailable);
+        const pt = combined[pickIndex] || { nx: 0, ny: 0, isEdge: false };
+        selected.push({
+          nx: pt.nx + (Math.random() - 0.5) * 0.006,
+          ny: pt.ny + (Math.random() - 0.5) * 0.006,
+          isEdge: pt.isEdge
+        });
+      }
+      return selected;
+    }
+
+    // =========================================================================
+    // ဖုန်း (PHONE) အတွက် လမ်းကြောင်းကျယ်ဝန်းပြတ်သားသော အမှတ်တံဆိပ် ဒီဇိုင်း
+    // =========================================================================
+    function traceMobilePalmCutoutPaths(c, extraStrokeWidth) {
+      c.save();
+      c.lineJoin = 'round';
+      c.lineCap = 'round';
+
+      c.beginPath();
+      c.moveTo(183, 376);
+      c.lineTo(185, 192);
+      c.lineTo(215, 192);
+      c.lineTo(217, 376);
+      c.closePath();
+      c.fill();
+      if (extraStrokeWidth > 0) {
+        c.lineWidth = extraStrokeWidth;
+        c.stroke();
+      }
+
+      c.beginPath();
+      c.arc(200, 194, 18 + extraStrokeWidth * 0.35, 0, Math.PI * 2);
+      c.fill();
+
+      const fronds = [
+        [200, 194, 152, 114, 92, 86, 128, 156, 200, 194],
+        [200, 194, 248, 114, 308, 86, 272, 156, 200, 194],
+        [200, 194, 118, 152, 54, 192, 126, 204, 200, 194],
+        [200, 194, 282, 152, 346, 192, 274, 204, 200, 194],
+        [200, 198, 126, 218, 96, 290, 160, 252, 200, 198],
+        [200, 198, 274, 218, 304, 290, 240, 252, 200, 198]
+      ];
+
+      fronds.forEach(f => {
+        c.beginPath();
+        c.moveTo(f[0], f[1]);
+        c.quadraticCurveTo(f[2], f[3], f[4], f[5]);
+        c.quadraticCurveTo(f[6], f[7], f[8], f[9]);
+        c.closePath();
+        c.fill();
+        if (extraStrokeWidth > 0) {
+          c.lineWidth = extraStrokeWidth;
+          c.stroke();
+        }
+      });
+
+      c.restore();
+    }
+
+    function drawAKLogoShapeMobile(c, size) {
+      c.save();
+      const grad = c.createLinearGradient(40, 25, 360, 368);
+      grad.addColorStop(0, '#F0D56C');
+      grad.addColorStop(0.5, '#D4AF37');
+      grad.addColorStop(1, '#B88917');
+      c.fillStyle = grad;
+
+      c.beginPath();
+      c.moveTo(40, 368);
+      c.lineTo(40, 185);
+      c.arc(200, 185, 160, Math.PI, 0, false);
+      c.lineTo(360, 212);
+      c.arc(204, 212, 156, 0, Math.PI * 0.5, false);
+      c.lineTo(40, 368);
+      c.closePath();
+      c.fill();
+
+      c.globalCompositeOperation = 'destination-out';
+      traceMobilePalmCutoutPaths(c, 10);
+
+      c.restore();
+    }
+
+    function sampleMobileShapePoints(drawCallback, targetCanvas, count) {
+      const offCtx = targetCanvas.getContext('2d');
+      offCtx.clearRect(0, 0, OFF_SIZE, OFF_SIZE);
+      drawCallback(offCtx, OFF_SIZE);
+
+      const imgData = offCtx.getImageData(0, 0, OFF_SIZE, OFF_SIZE).data;
+      const edgePoints = [];
+      const fillPoints = [];
+      const margin = 4;
+
+      for (let y = margin; y < OFF_SIZE - margin; y += 2) {
+        for (let x = margin; x < OFF_SIZE - margin; x += 2) {
+          const idx = (y * OFF_SIZE + x) * 4 + 3;
+          if (imgData[idx] > 200) {
+            const top = imgData[((y - margin) * OFF_SIZE + x) * 4 + 3];
+            const bottom = imgData[((y + margin) * OFF_SIZE + x) * 4 + 3];
+            const left = imgData[(y * OFF_SIZE + (x - margin)) * 4 + 3];
+            const right = imgData[(y * OFF_SIZE + (x + margin)) * 4 + 3];
+
+            const nearCutout =
+              imgData[((y - 2) * OFF_SIZE + x) * 4 + 3] <= 128 ||
+              imgData[((y + 2) * OFF_SIZE + x) * 4 + 3] <= 128 ||
+              imgData[(y * OFF_SIZE + (x - 2)) * 4 + 3] <= 128 ||
+              imgData[(y * OFF_SIZE + (x + 2)) * 4 + 3] <= 128;
+
+            if (nearCutout) continue;
+
+            const nx = (x - OFF_SIZE / 2) / (OFF_SIZE / 2);
+            const ny = (y - OFF_SIZE / 2) / (OFF_SIZE / 2);
+
+            if (top <= 128 || bottom <= 128 || left <= 128 || right <= 128) {
+              edgePoints.push({ nx, ny, isEdge: true });
+            } else if (x % 3 === 0 && y % 3 === 0) {
+              fillPoints.push({ nx, ny, isEdge: false });
+            }
+          }
+        }
+      }
+
+      const combined = [...edgePoints, ...fillPoints];
+      const selected = [];
+      const totalAvailable = combined.length;
+
+      for (let i = 0; i < count; i++) {
+        const pickIndex = Math.floor((i / count) * totalAvailable);
+        const pt = combined[pickIndex] || { nx: 0, ny: 0, isEdge: false };
+        selected.push({
+          nx: pt.nx + (Math.random() - 0.5) * 0.003,
+          ny: pt.ny + (Math.random() - 0.5) * 0.003,
+          isEdge: pt.isEdge
+        });
+      }
+      return selected;
+    }
+
+    // လေယာဉ်ပျံပုံစံ
+    function drawAirplaneShape(c, size) {
+      c.save();
+      c.translate(size / 2, size / 2);
+      c.rotate(-Math.PI / 4);
+      c.fillStyle = '#D4AF37';
+
+      c.beginPath();
+      c.moveTo(0, -165);
+      c.quadraticCurveTo(22, -130, 22, -30);
+      c.lineTo(18, 110);
+      c.quadraticCurveTo(0, 162, 0, 170);
+      c.quadraticCurveTo(0, 162, -18, 110);
+      c.lineTo(-22, -30);
+      c.quadraticCurveTo(-22, -130, 0, -165);
+      c.closePath();
+      c.fill();
+
+      c.beginPath();
+      c.moveTo(18, -32);
+      c.lineTo(168, 42);
+      c.lineTo(168, 64);
+      c.lineTo(18, 22);
+      c.closePath();
+      c.fill();
+
+      c.beginPath();
+      c.moveTo(-18, -32);
+      c.lineTo(-168, 42);
+      c.lineTo(-168, 64);
+      c.lineTo(-18, 22);
+      c.closePath();
+      c.fill();
+
+      c.beginPath();
+      c.moveTo(14, 105);
+      c.lineTo(76, 145);
+      c.lineTo(76, 160);
+      c.lineTo(10, 134);
+      c.closePath();
+      c.fill();
+
+      c.beginPath();
+      c.moveTo(-14, 105);
+      c.lineTo(-76, 145);
+      c.lineTo(-76, 160);
+      c.lineTo(-10, 134);
+      c.closePath();
+      c.fill();
+
+      c.restore();
+    }
+
+    function initParticles() {
+      // ကွန်ပျူတာအတွက် ဒီဇိုင်း နှင့် ဖုန်းအတွက် ဒီဇိုင်း နှစ်မျိုးလုံးကို သီးသန့်စီ တွက်ချက်ထားရှိခြင်း
+      const desktopLogoPts = sampleDesktopShapePoints(drawAKLogoShapeDesktop, desktopLogoUnderlayCanvas, PARTICLE_COUNT);
+      const mobileLogoPts = sampleMobileShapePoints(drawAKLogoShapeMobile, mobileLogoUnderlayCanvas, PARTICLE_COUNT);
+      const planePts = sampleDesktopShapePoints(drawAirplaneShape, planeUnderlayCanvas, PARTICLE_COUNT);
+
+      particles = [];
+      for (let i = 0; i < PARTICLE_COUNT; i++) {
+        particles.push({
+          desktopLogoNx: desktopLogoPts[i].nx,
+          desktopLogoNy: desktopLogoPts[i].ny,
+          desktopIsEdge: desktopLogoPts[i].isEdge,
+          mobileLogoNx: mobileLogoPts[i].nx,
+          mobileLogoNy: mobileLogoPts[i].ny,
+          mobileIsEdge: mobileLogoPts[i].isEdge,
+          planeNx: planePts[i].nx,
+          planeNy: planePts[i].ny,
+          colorIndex: i % GOLD_PALETTE.length
+        });
+      }
+    }
+
+    function renderParticles() {
+      ctx.clearRect(0, 0, stageWidth, stageHeight);
+
+      const isMobile = window.innerWidth <= 992;
+      const effectiveOpacity = isMobile ? 1 : sceneState.opacity;
+
+      if (effectiveOpacity <= 0.02) {
+        requestAnimationFrame(renderParticles);
+        return;
+      }
+
+      const shapeRadius = isMobile
+        ? Math.min(stageWidth, stageHeight) * 0.49
+        : Math.min(stageWidth, stageHeight) * 0.33;
+
+      const centerX = isMobile ? stageWidth * 0.5 : stageWidth * 0.74;
+      const centerY = isMobile ? stageHeight * 0.5 : stageHeight * 0.53;
+
+      const m = sceneState.morph;
+      const boxSize = shapeRadius * 2;
+
+      // ၁။ ကွန်ပျူတာ သို့မဟုတ် ဖုန်း အရွယ်အစားအလိုက် သက်ဆိုင်ရာ Underlay ပုံကို ဆွဲပေးခြင်း
+      const activeLogoUnderlay = isMobile ? mobileLogoUnderlayCanvas : desktopLogoUnderlayCanvas;
+
+      if (m < 0.95) {
+        ctx.save();
+        ctx.globalAlpha = (1 - m) * (isMobile ? 0.58 : 0.34) * effectiveOpacity;
+        ctx.drawImage(
+          activeLogoUnderlay,
+          centerX - shapeRadius,
+          centerY - shapeRadius,
+          boxSize,
+          boxSize
+        );
+        ctx.restore();
+      }
+      if (m > 0.05) {
+        ctx.save();
+        ctx.globalAlpha = m * (isMobile ? 0.45 : 0.25) * effectiveOpacity;
+        ctx.drawImage(
+          planeUnderlayCanvas,
+          centerX - shapeRadius,
+          centerY - shapeRadius,
+          boxSize,
+          boxSize
+        );
+        ctx.restore();
+      }
+
+      // ၂။ ကွန်ပျူတာတွင် ယခင်ဗားရှင်း အမှတ်တံဆိပ်အမှုန်များကို သုံးပြီး၊ ဖုန်းတွင် လက်ရှိဗားရှင်း အမှတ်တံဆိပ်အမှုန်များကို သုံးခြင်း
+      ctx.save();
+      ctx.globalAlpha = effectiveOpacity;
+      const step = isMobile ? 2 : 1;
+
+      for (let i = 0; i < particles.length; i += step) {
+        const p = particles[i];
+        const startNx = isMobile ? p.mobileLogoNx : p.desktopLogoNx;
+        const startNy = isMobile ? p.mobileLogoNy : p.desktopLogoNy;
+        const isEdge = isMobile ? p.mobileIsEdge : p.desktopIsEdge;
+
+        const nx = startNx + (p.planeNx - startNx) * m;
+        const ny = startNy + (p.planeNy - startNy) * m;
+
+        const x = centerX + nx * shapeRadius;
+        const y = centerY + ny * shapeRadius;
+
+        const pSize = isMobile ? (isEdge ? 1.05 : 0.85) : (isEdge ? 2.5 : 2.1);
+
+        ctx.fillStyle = isEdge ? '#B8860B' : GOLD_PALETTE[p.colorIndex];
+        ctx.fillRect(x - pSize / 2, y - pSize / 2, pSize, pSize);
+      }
+      ctx.restore();
+
+      // ၃။ ဖုန်းမြင်ကွင်း (isMobile) တွင်သာ အဖြူရောင်လမ်းကြောင်း ထပ်မံရှင်းလင်းသည့်စနစ်ကို အသုံးပြုခြင်း
+      if (isMobile && m < 0.25) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.globalAlpha = 1 - m * 4;
+        ctx.translate(centerX - shapeRadius, centerY - shapeRadius);
+        const scale = boxSize / OFF_SIZE;
+        ctx.scale(scale, scale);
+        traceMobilePalmCutoutPaths(ctx, 14);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(renderParticles);
+    }
+
+    updateCanvasSize();
+    initParticles();
+    requestAnimationFrame(renderParticles);
+
+    window.addEventListener('resize', () => {
+      updateCanvasSize();
+      ScrollTrigger.refresh();
+    });
+
+    // အောက်သို့ ဆွဲချသည့်အခါ အမှတ်တံဆိပ်မှ လေယာဉ်ပျံပုံသို့ ပြောင်းလဲခြင်း
+    gsap.to(sceneState, {
+      morph: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#visa-info',
+        start: 'top 85%',
+        end: 'center center',
+        scrub: 0.6
+      }
+    });
+
+    // ကွန်ပျူတာမျက်နှာပြင်တွင် ဝန်ဆောင်မှုကဏ္ဍသို့ ရောက်သည့်အခါ နောက်ခံအမှုန်များကို မှိန်ပေးခြင်း
+    gsap.to(sceneState, {
+      opacity: 0.12,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#services-pin',
+        start: 'top 85%',
+        end: 'top 30%',
+        scrub: true
+      }
+    });
+
+    // ဝန်ဆောင်မှုကတ်ပြား (၆) ခု ချောမွေ့စွာ ဘေးတိုက်ရွေ့လျားသည့် GSAP Scrubbed Animation
+    const track = document.getElementById('services-track');
+    const cards = gsap.utils.toArray('.service-card');
+    const dots = gsap.utils.toArray('.service-dot');
+    const progressBar = document.getElementById('service-progress');
+
+    function getScrollAmount() {
+      const lastCard = cards[cards.length - 1];
+      const firstCard = cards[0];
+      return -(lastCard.offsetLeft - firstCard.offsetLeft);
+    }
+
+    gsap.to(track, {
+      x: () => getScrollAmount(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: '#services-pin',
+        pin: true,
+        start: 'top top',
+        end: () => `+=${cards.length * 480}`,
+        scrub: 0.7,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const pct = Math.max(16.66, self.progress * 100);
+          progressBar.style.width = `${pct}%`;
+
+          const activeIdx = Math.min(
+            cards.length - 1,
+            Math.round(self.progress * (cards.length - 1))
+          );
+          dots.forEach((dot, idx) => {
+            dot.classList.toggle('active', idx === activeIdx);
+          });
+        }
+      }
+    });
+  </script>
+</body>
+</html>
